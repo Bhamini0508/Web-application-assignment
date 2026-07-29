@@ -3,784 +3,823 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Droid — Company Directory</title>
-<meta name="description" content="Droid — automation software and digital products. Company info, services, and team directory.">
+<title>Droid, Inc. — Team &amp; Products</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-  --bg: #0F172A;           
-  --surface: #1E293B;      
-  --modal-overlay: rgba(15, 23, 42, 0.75); 
-  --border: #334155;       
-  --text: #F8FAFC;         
-  --muted: #94A3B8;        
-  --faint: #64748B;        
-  --accent: #38BDF8;       
-  --accent-dark: #0284C7;  
-  --accent-soft: #0369A1;  
-  --radius: 10px;
-  --shadow-sm: 0 1px 2px rgba(20,24,31,.05);
-  --shadow-md: 0 8px 24px rgba(20,24,31,.25); 
-}
-  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --bg: #0a0e1a;
+    --bg-soft: #0d1220;
+    --surface: #131a2b;
+    --surface-2: #182036;
+    --border: #232c45;
+    --border-light: #2d3854;
+    --text: #e7ebf5;
+    --text-dim: #97a2c2;
+    --text-faint: #5b6688;
+    --accent: #38bdf8;
+    --accent-strong: #7dd3fc;
+    --accent-dim: #0e3a52;
+    --accent-glow: rgba(56,189,248,.16);
+    --danger: #f87171;
+    --danger-dim: #3f1d24;
+    --success: #34d399;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 10px;
+  }
+
+  *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
+    margin:0;
     background:var(--bg);
     color:var(--text);
-    font-family:'Inter',sans-serif;
-    line-height:1.55;
+    font-family:var(--font-body);
+    line-height:1.5;
     -webkit-font-smoothing:antialiased;
   }
-  a{color:inherit;text-decoration:none;}
-  h1,h2,h3,.wordmark,.btn,.tag,label,button{font-family:'Manrope',sans-serif;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3,h4{font-family:var(--font-display); margin:0; letter-spacing:-0.01em;}
+  p{margin:0;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+  ::selection{background:var(--accent-dim); color:var(--accent-strong);}
 
-  /* Header */
-  header{
-    position:sticky;top:0;z-index:20;
-    background:rgba(255,255,255,0.85);
-    backdrop-filter:blur(8px);
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  .mono{font-family:var(--font-mono);}
+
+  /* ---------- layout shells ---------- */
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  section{padding:88px 0;}
+  .section-head{margin-bottom:44px; max-width:640px;}
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:10px; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:""; width:16px; height:1px; background:var(--accent);}
+  .section-head h2{font-size:32px; font-weight:600; margin-bottom:10px;}
+  .section-head p{color:var(--text-dim); font-size:15.5px;}
+
+  /* ---------- navbar ---------- */
+  .navbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,14,26,.86); backdrop-filter:blur(10px);
     border-bottom:1px solid var(--border);
   }
-  .header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;}
-  .wordmark{font-weight:800;font-size:1.2rem;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px;color:var(--ink);}
-  .wordmark .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
-  nav ul{display:flex;gap:26px;list-style:none;}
-  nav a{font-size:0.92rem;font-weight:600;color:var(--muted);transition:color .15s ease;}
-  nav a:hover{color:var(--ink);}
-  @media (max-width:680px){ nav ul{display:none;} }
-
-  /* Hero */
-  .hero{padding:64px 0 48px;}
-  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--accent-dark);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;}
-  h1{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:800;line-height:1.12;max-width:640px;letter-spacing:-0.01em;color:var(--ink);}
-  .hero p{margin-top:16px;max-width:520px;color:var(--muted);font-size:1.02rem;}
-
-  section{padding:56px 0;border-top:1px solid var(--border);}
-  .section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;}
-  .section-tag{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--accent-dark);}
-  h2{font-size:1.6rem;font-weight:800;color:var(--ink);}
-  .section-sub{color:var(--muted);margin-top:6px;margin-bottom:32px;max-width:520px;font-size:0.98rem;}
-
-  /* Company spec sheet */
-  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;}
-  .about-copy p{color:var(--muted);margin-bottom:14px;max-width:50ch;}
-  .spec-sheet{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm);}
-  .spec-row{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;border-bottom:1px solid var(--border);font-size:0.9rem;gap:12px;}
-  .spec-row:last-child{border-bottom:none;}
-  .spec-key{color:var(--faint);font-family:'JetBrains Mono',monospace;font-size:0.76rem;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;}
-  .spec-val{font-weight:600;text-align:right;color:var(--ink);}
-  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
-
-  /* Services */
-  .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
-  @media (max-width:760px){ .service-grid{grid-template-columns:1fr;} }
-  .service-card{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:22px;transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  .navbar .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:17px;}
+  .brand-mark{width:28px; height:28px; flex-shrink:0;}
+  .brand small{font-family:var(--font-mono); font-weight:400; font-size:11px; color:var(--text-faint); letter-spacing:.08em;}
+  .nav-links{display:flex; gap:8px; align-items:center;}
+  .nav-links a{
+    font-size:14px; color:var(--text-dim); padding:8px 14px; border-radius:8px; transition:.15s;
   }
-  .service-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-md);}
-  .service-icon{
-    width:36px;height:36px;border-radius:8px;background:var(--accent-soft);color:var(--accent-dark);
-    display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:14px;font-size:0.95rem;
-  }
-  .service-card h3{font-size:1.05rem;margin-bottom:6px;color:var(--ink);}
-  .service-card p{color:var(--muted);font-size:0.9rem;}
-  .price-tag{display:inline-block;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--accent-dark);background:var(--accent-soft);padding:4px 9px;border-radius:6px;}
+  .nav-links a:hover{color:var(--text); background:var(--surface-2);}
 
-  /* Directory console */
-  .directory-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
-  .search-row{
-    flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);
-    border:1px solid var(--border);border-radius:10px;padding:4px 4px 4px 14px;box-shadow:var(--shadow-sm);
-  }
-  .search-row svg{flex-shrink:0;color:var(--faint);}
-  .search-row input{
-    flex:1;border:none;background:transparent;padding:10px 4px;
-    font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--ink);
-  }
-  .search-row input:focus{outline:none;}
-  .result-count{font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--faint);white-space:nowrap;padding-right:10px;}
-
+  /* ---------- buttons ---------- */
   .btn{
-    background:var(--accent);color:#fff;border:none;padding:12px 20px;border-radius:9px;
-    font-weight:700;font-size:0.92rem;cursor:pointer;transition:background .15s ease, box-shadow .15s ease;
-    white-space:nowrap;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border-radius:8px; border:1px solid var(--border-light); background:var(--surface-2);
+    color:var(--text); font-size:14px; font-weight:600; padding:10px 18px; transition:.15s;
   }
-  .btn:hover{background:var(--accent-dark);}
-  .btn-secondary{background:var(--surface);color:var(--ink);border:1px solid var(--border);}
-  .btn-secondary:hover{background:var(--surface-alt);border-color:var(--faint);}
-  .btn-danger{background:var(--danger);}
-  .btn-danger:hover{background:#9E2E2E;}
-  .btn-text{background:none;color:var(--muted);padding:8px 4px;}
-  .btn-text:hover{color:var(--ink);background:none;}
-  .btn[disabled]{opacity:.55;cursor:not-allowed;}
+  .btn:hover{border-color:var(--accent); color:var(--accent-strong);}
+  .btn-primary{background:var(--accent); border-color:var(--accent); color:#052330;}
+  .btn-primary:hover{background:var(--accent-strong); border-color:var(--accent-strong); color:#052330;}
+  .btn-danger{background:transparent; border-color:var(--danger); color:var(--danger);}
+  .btn-danger:hover{background:var(--danger); color:#2a0a0a;}
+  .btn-ghost{background:transparent; border-color:transparent;}
+  .btn-ghost:hover{background:var(--surface-2); border-color:var(--border-light); color:var(--text);}
+  .btn-sm{padding:7px 13px; font-size:13px;}
+  .btn:disabled{opacity:.5; cursor:not-allowed;}
 
-  .list-msg{font-size:0.85rem;margin-bottom:14px;min-height:1.2em;}
-  .list-msg.error{color:var(--danger);}
-  .list-msg.ok{color:var(--accent-dark);}
+  /* ---------- hero ---------- */
+  .hero{position:relative; padding-top:96px; overflow:hidden;}
+  .hero-net{position:absolute; inset:0; opacity:.55; pointer-events:none;}
+  .hero .wrap{position:relative; z-index:1;}
+  .hero-tag{font-family:var(--font-mono); font-size:12.5px; color:var(--accent); letter-spacing:.1em; text-transform:uppercase; margin-bottom:18px; display:flex; align-items:center; gap:8px;}
+  .status-dot{width:7px; height:7px; border-radius:50%; background:var(--success); box-shadow:0 0 0 3px rgba(52,211,153,.18); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+  .hero h1{font-size:clamp(34px,5vw,54px); font-weight:700; max-width:760px; line-height:1.08;}
+  .hero h1 span{color:var(--accent);}
+  .hero p.lede{margin-top:20px; font-size:17px; color:var(--text-dim); max-width:560px;}
+  .hero-actions{margin-top:32px; display:flex; gap:12px;}
 
-  /* Directory list */
-  .directory-panel{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    box-shadow:var(--shadow-sm);overflow:hidden;
+  .spec-grid{
+    margin-top:64px; border:1px solid var(--border); border-radius:var(--radius);
+    display:grid; grid-template-columns:repeat(4,1fr); overflow:hidden; background:var(--surface);
   }
-  .employee-row{
-    display:flex;align-items:center;gap:14px;padding:14px 18px;
-    border-bottom:1px solid var(--border);background:none;width:100%;text-align:left;
-    cursor:pointer;transition:background .12s ease;
-  }
-  .employee-row:last-child{border-bottom:none;}
-  .employee-row:hover{background:var(--surface-alt);}
-  .indicator{
-    width:38px;height:38px;border-radius:50%;flex-shrink:0;
-    display:flex;align-items:center;justify-content:center;
-    font-weight:700;font-size:0.85rem;color:#fff;
-    box-shadow:0 0 0 3px rgba(0,0,0,0.03);
-  }
-  .indicator.lg{width:56px;height:56px;font-size:1.15rem;}
-  .row-name{font-weight:700;font-size:0.98rem;flex:1;color:var(--ink);}
-  .chevron{color:var(--faint);flex-shrink:0;}
-  .empty-state{color:var(--faint);font-size:0.92rem;padding:32px 18px;text-align:center;}
+  .spec-item{padding:22px 24px; border-left:1px solid var(--border);}
+  .spec-item:first-child{border-left:none;}
+  .spec-label{font-family:var(--font-mono); font-size:11px; color:var(--text-faint); letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px;}
+  .spec-value{font-family:var(--font-mono); font-size:20px; font-weight:600; color:var(--text);}
 
-  /* Detail view */
-  #detail-view{display:none;}
-  .back-link{
-    display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:0.9rem;font-weight:600;
-    margin-bottom:22px;transition:color .15s ease;
+  /* ---------- products ---------- */
+  .product-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  .product-card{
+    border:1px solid var(--border); border-radius:var(--radius); padding:26px; background:var(--surface);
+    display:flex; flex-direction:column; gap:16px; transition:.18s;
   }
-  .back-link:hover{color:var(--accent-dark);}
-  .detail-header{display:flex;align-items:center;gap:18px;margin-bottom:28px;flex-wrap:wrap;}
-  .detail-name{font-size:1.5rem;font-weight:800;color:var(--ink);}
-  .detail-role{color:var(--muted);font-size:0.98rem;margin-top:2px;}
-  .pill-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
-  .pill{font-size:0.76rem;font-weight:700;padding:4px 10px;border-radius:6px;}
-  .detail-actions{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;}
+  .product-card:hover{border-color:var(--border-light); background:var(--surface-2);}
+  .product-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px;}
+  .product-index{font-family:var(--font-mono); font-size:12px; color:var(--text-faint);}
+  .product-card h3{font-size:19px; font-weight:600;}
+  .product-price{font-family:var(--font-mono); font-size:22px; color:var(--accent); font-weight:600;}
+  .product-price small{font-size:12px; color:var(--text-faint); font-weight:400;}
+  .product-desc{color:var(--text-dim); font-size:14px;}
+  .product-feats{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px;}
+  .product-feats li{font-size:13.5px; color:var(--text-dim); display:flex; gap:9px; align-items:flex-start;}
+  .product-feats li::before{content:"›"; color:var(--accent); font-weight:700;}
+  .product-card .btn{margin-top:auto; align-self:flex-start;}
 
-  .edit-input{
-    width:180px;padding:7px 10px;border:1px solid var(--border);border-radius:7px;
-    font-family:'Inter',sans-serif;font-size:0.9rem;background:var(--surface-alt);color:var(--ink);
-    text-align:right;
+  /* ---------- team ---------- */
+  .team-toolbar{display:flex; gap:12px; align-items:center; margin-bottom:22px;}
+  .search-box{
+    flex:1; display:flex; align-items:center; gap:10px; background:var(--surface);
+    border:1px solid var(--border); border-radius:8px; padding:0 14px; height:42px;
   }
-  .edit-input:focus{border-color:var(--accent);outline:none;background:var(--surface);}
+  .search-box svg{flex-shrink:0; color:var(--text-faint);}
+  .search-box input{
+    flex:1; background:transparent; border:none; outline:none; color:var(--text); font-size:14px; height:100%;
+  }
+  .search-box input::placeholder{color:var(--text-faint);}
 
-  /* Form / modal */
+  .roster{border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--surface);}
+  .roster-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:15px 20px; border-bottom:1px solid var(--border); transition:.12s; cursor:pointer;
+  }
+  .roster-row:last-child{border-bottom:none;}
+  .roster-row:hover{background:var(--surface-2);}
+  .roster-left{display:flex; align-items:center; gap:14px; min-width:0;}
+  .avatar{
+    width:36px; height:36px; border-radius:50%; background:var(--accent-dim); color:var(--accent-strong);
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:600;
+    font-size:14px; flex-shrink:0;
+  }
+  .roster-name{font-weight:600; font-size:14.5px; color:var(--text);}
+  .roster-meta{font-size:12.5px; color:var(--text-dim);}
+  .roster-id{font-family:var(--font-mono); font-size:12px; color:var(--text-faint); flex-shrink:0;}
+  .badge{
+    font-family:var(--font-mono); font-size:11px; padding:3px 8px; border-radius:5px; letter-spacing:.03em;
+    background:var(--accent-dim); color:var(--accent-strong); border:1px solid rgba(56,189,248,.25);
+  }
+  .empty-state{padding:40px 20px; text-align:center; color:var(--text-faint); font-size:14px;}
+
+  /* ---------- employee detail ---------- */
+  #view-employee{display:none;}
+  #view-employee.active{display:block;}
+  #view-home.hidden{display:none;}
+
+  .detail-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; gap:12px; flex-wrap:wrap;}
+  .back-link{display:inline-flex; align-items:center; gap:8px; color:var(--text-dim); font-size:14px; font-weight:500;}
+  .back-link:hover{color:var(--accent-strong);}
+  .detail-actions{display:flex; gap:10px;}
+
+  .detail-card{
+    border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); padding:32px;
+  }
+  .detail-top{display:flex; align-items:center; gap:18px; margin-bottom:30px; padding-bottom:26px; border-bottom:1px solid var(--border);}
+  .avatar-lg{
+    width:64px; height:64px; border-radius:50%; background:var(--accent-dim); color:var(--accent-strong);
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:600; font-size:24px; flex-shrink:0;
+  }
+  .detail-top h2{font-size:24px; font-weight:600;}
+  .detail-top .roster-id{margin-top:4px;}
+
+  .field-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field-label{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.09em; color:var(--text-faint);}
+  .field-value{font-size:15px; color:var(--text); font-weight:500;}
+  .field-value.mono{font-family:var(--font-mono);}
+  .field input, .field select{
+    background:var(--bg-soft); border:1px solid var(--border-light); border-radius:7px; color:var(--text);
+    font-size:14px; padding:9px 11px; font-family:var(--font-body); width:100%;
+  }
+  .field input:focus, .field select:focus{border-color:var(--accent);}
+
+  .tenure-strip{
+    margin-top:26px; padding-top:22px; border-top:1px solid var(--border);
+    display:flex; align-items:center; gap:10px;
+  }
+  .tenure-strip .field-value{font-family:var(--font-mono); color:var(--success);}
+
+  /* ---------- modal ---------- */
   .modal-overlay{
-    display:none;position:fixed;inset:0;background:rgba(20,24,31,0.45);
-    z-index:50;align-items:center;justify-content:center;padding:20px;
+    position:fixed; inset:0; background:rgba(5,8,16,.72); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
   }
-  .modal-overlay.open{display:flex;}
+  .modal-overlay.active{display:flex;}
   .modal{
-    background:var(--surface);border-radius:var(--radius);padding:28px;
-    width:100%;max-width:560px;box-shadow:var(--shadow-md);max-height:90vh;overflow-y:auto;
+    background:var(--surface-2); border:1px solid var(--border-light); border-radius:14px;
+    width:100%; max-width:480px; padding:28px; max-height:88vh; overflow-y:auto;
   }
-  .modal h3{font-size:1.15rem;margin-bottom:20px;color:var(--ink);}
-  .modal.small{max-width:420px;}
-  .modal.small p{color:var(--muted);font-size:0.95rem;margin-bottom:22px;}
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;}
-  @media (max-width:520px){ .form-grid{grid-template-columns:1fr;} }
-  .field label{display:block;font-size:0.85rem;font-weight:600;margin-bottom:6px;color:var(--ink);}
-  .field input{
-    width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:8px;
-    font-family:'Inter',sans-serif;font-size:0.95rem;background:var(--surface-alt);color:var(--ink);
+  .modal h3{font-size:18px; font-weight:600; margin-bottom:6px;}
+  .modal .modal-sub{color:var(--text-dim); font-size:13.5px; margin-bottom:22px;}
+  .modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:26px;}
+  .form-grid{display:flex; flex-direction:column; gap:16px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .form-field label{
+    display:block; font-family:var(--font-mono); font-size:11px; text-transform:uppercase;
+    letter-spacing:.08em; color:var(--text-faint); margin-bottom:7px;
   }
-  .field input:focus{border-color:var(--accent);outline:none;background:var(--surface);}
-  .field .hint{font-size:0.76rem;color:var(--faint);margin-top:4px;}
-  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px;}
-  .form-msg{font-size:0.85rem;margin-top:12px;min-height:1.2em;}
-  .form-msg.error{color:var(--danger);}
-  .form-msg.ok{color:var(--accent-dark);}
+  .form-field input, .form-field select{
+    width:100%; background:var(--bg-soft); border:1px solid var(--border-light); border-radius:7px;
+    color:var(--text); font-size:14px; padding:10px 12px; font-family:var(--font-body);
+  }
+  .form-field input:focus, .form-field select:focus{border-color:var(--accent);}
+  .form-error{font-size:12.5px; color:var(--danger); margin-top:6px; display:none;}
+  .form-error.active{display:block;}
 
-  /* Footer */
-  footer{padding:48px 0 36px;}
-  .footer-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;margin-bottom:32px;}
-  .footer-block h3{font-size:0.92rem;margin-bottom:10px;color:var(--ink);}
-  .footer-block p,.footer-block a{color:var(--muted);font-size:0.88rem;display:block;margin-bottom:6px;}
-  .footer-block a:hover{color:var(--accent-dark);}
-  .footer-bottom{
-    padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;
-    flex-wrap:wrap;gap:8px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--faint);
+  .confirm-modal p{color:var(--text-dim); font-size:14.5px; line-height:1.6;}
+  .confirm-modal strong{color:var(--text);}
+
+  footer{border-top:1px solid var(--border); padding:32px 0; color:var(--text-faint); font-size:13px; display:flex; justify-content:space-between;}
+
+  @media (max-width:760px){
+    section{padding:56px 0;}
+    .spec-grid{grid-template-columns:repeat(2,1fr);}
+    .spec-item:nth-child(3){border-left:none;}
+    .product-grid{grid-template-columns:1fr;}
+    .field-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .roster-meta{display:none;}
+    footer{flex-direction:column; gap:6px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="wordmark"><span class="dot"></span>DROID</div>
-    <nav>
-      <ul>
-        <li><a href="#company">Company</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#/directory">Team</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<nav class="navbar">
+  <div class="wrap">
+    <a href="#/" class="brand">
+      <svg class="brand-mark" viewBox="0 0 28 28" fill="none">
+        <rect x="1" y="1" width="26" height="26" rx="7" stroke="#38bdf8" stroke-width="1.5"/>
+        <circle cx="9.5" cy="14" r="2.2" fill="#38bdf8"/>
+        <circle cx="18.5" cy="14" r="2.2" fill="#38bdf8"/>
+        <path d="M9.5 14H18.5" stroke="#38bdf8" stroke-width="1.5"/>
+      </svg>
+      DROID, INC. <small>&nbsp;AUTOMATION SYSTEMS</small>
+    </a>
+    <div class="nav-links">
+      <a href="#/">Overview</a>
+      <a href="#/#products">Products</a>
+      <a href="#/#team">Team</a>
+    </div>
   </div>
-</header>
+</nav>
 
-<main>
-  <section class="hero" style="border-top:none;">
+<div id="view-home">
+  <!-- HERO / OVERVIEW -->
+  <header class="hero">
+    <svg class="hero-net" viewBox="0 0 1120 360" preserveAspectRatio="none">
+      <g stroke="#1b90c9" stroke-width="1" opacity="0.5">
+        <line x1="60" y1="60" x2="260" y2="140"/>
+        <line x1="260" y1="140" x2="220" y2="280"/>
+        <line x1="260" y1="140" x2="480" y2="90"/>
+        <line x1="480" y1="90" x2="700" y2="170"/>
+        <line x1="700" y1="170" x2="900" y2="80"/>
+        <line x1="700" y1="170" x2="820" y2="300"/>
+        <line x1="900" y1="80" x2="1060" y2="150"/>
+        <line x1="220" y1="280" x2="480" y2="90"/>
+      </g>
+      <g fill="#38bdf8">
+        <circle cx="60" cy="60" r="3"/>
+        <circle cx="260" cy="140" r="3.5"><animate attributeName="opacity" values="1;0.3;1" dur="3.2s" repeatCount="indefinite"/></circle>
+        <circle cx="220" cy="280" r="3"/>
+        <circle cx="480" cy="90" r="3.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="700" cy="170" r="3"/>
+        <circle cx="900" cy="80" r="3.5"><animate attributeName="opacity" values="1;0.3;1" dur="3.6s" repeatCount="indefinite"/></circle>
+        <circle cx="820" cy="300" r="3"/>
+        <circle cx="1060" cy="150" r="3"/>
+      </g>
+    </svg>
     <div class="wrap">
-      <div class="eyebrow">// automation software &amp; digital products</div>
-      <h1>Droid builds the software that runs modern automation.</h1>
-      <p>We design and sell digital products for robotics and logistics teams — licenses, blueprints, and dashboards, plus the people behind them.</p>
-    </div>
-  </section>
+      <div class="hero-tag"><span class="status-dot"></span> SYSTEM STATUS — OPERATIONAL</div>
+      <h1>We build the automation layer <span>for teams that ship.</span></h1>
+      <p class="lede">Droid, Inc. designs workflow engines, robotics blueprints, and analytics infrastructure that let operations teams automate the repetitive and focus on the hard problems.</p>
+      <div class="hero-actions">
+        <a href="#/#products" class="btn btn-primary">View products</a>
+        <a href="#/#team" class="btn">Meet the team</a>
+      </div>
 
-  <section id="company">
-    <div class="wrap">
-      <div class="section-head"><span class="section-tag mono">01</span><h2>Company</h2></div>
-      <p class="section-sub">Who we are, at a glance.</p>
-      <div class="about-grid">
-        <div class="about-copy">
-          <p>Droid started with a simple bet: automation teams need software as reliable as the hardware it controls. Today we build and sell digital tools — from licensed control software to downloadable engineering blueprints — used by robotics teams around the world.</p>
-          <p>We keep this page current the same way we keep our products current: as a live, editable record of who we are and who's on the team.</p>
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-label">Founded</div>
+          <div class="spec-value">2019</div>
         </div>
-        <div class="spec-sheet">
-          <div class="spec-row"><span class="spec-key">Entity</span><span class="spec-val">Droid, Inc.</span></div>
-          <div class="spec-row"><span class="spec-key">Industry</span><span class="spec-val">Automation Software</span></div>
-          <div class="spec-row"><span class="spec-key">Founded</span><span class="spec-val">2021</span></div>
-          <div class="spec-row"><span class="spec-key">HQ</span><span class="spec-val">San Francisco, CA</span></div>
+        <div class="spec-item">
+          <div class="spec-label">Headquarters</div>
+          <div class="spec-value" style="font-size:16px;">Bengaluru, IN</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Team size</div>
+          <div class="spec-value" id="stat-team-size">—</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Product lines</div>
+          <div class="spec-value">04</div>
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section id="services">
+  <!-- PRODUCTS -->
+  <section id="products">
     <div class="wrap">
-      <div class="section-head"><span class="section-tag mono">02</span><h2>Services</h2></div>
-      <p class="section-sub">What we build and license.</p>
-      <div class="service-grid">
-        <div class="service-card">
-          <div class="service-icon">CS</div>
-          <h3>Control Software</h3>
-          <p>Licensed control layers for robotic fleets, deployable on-prem or in the cloud.</p>
-          <span class="price-tag">from $49/seat/mo</span>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">BP</div>
-          <h3>Robotics Blueprints</h3>
-          <p>Downloadable schematics and build guides for common automation rigs, ready for your own hardware team.</p>
-          <span class="price-tag">from $129/pack</span>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">DB</div>
-          <h3>Analytics Dashboard</h3>
-          <p>Real-time fleet health, uptime, and performance monitoring, billed as a monthly subscription.</p>
-          <span class="price-tag">from $99/mo</span>
-        </div>
-        <div class="service-card">
-          <div class="service-icon">API</div>
-          <h3>Developer API Access</h3>
-          <p>Programmatic access to fleet data and control endpoints, for teams building on top of Droid.</p>
-          <span class="price-tag">usage-based</span>
-        </div>
+      <div class="section-head">
+        <div class="eyebrow">Product catalog</div>
+        <h2>Digital products &amp; services</h2>
+        <p>Everything Droid, Inc. ships is built to plug into an existing operation with minimal integration overhead.</p>
       </div>
-    </div>
-  </section>
+      <div class="product-grid">
 
-  <section id="directory">
-    <div class="wrap">
-
-      <!-- LIST VIEW -->
-      <div id="list-view">
-        <div class="section-head"><span class="section-tag mono">03</span><h2>Company Directory</h2></div>
-        <p class="section-sub">Search the team, or open a record to view salary, experience, and tenure.</p>
-
-        <div class="directory-toolbar">
-          <div class="search-row">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="search-input" type="text" placeholder="Search by name, role, or department...">
-            <span class="result-count mono" id="result-count"></span>
-          </div>
-          <button class="btn" id="open-add-btn">+ Add Employee</button>
-        </div>
-
-        <div class="list-msg" id="list-msg"></div>
-
-        <div class="directory-panel">
-          <div class="employee-list" id="employee-list"></div>
-        </div>
-      </div>
-
-      <!-- DETAIL VIEW -->
-      <div id="detail-view">
-        <a href="#/directory" class="back-link" id="back-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
-          Back to Directory
-        </a>
-
-        <div class="detail-header">
-          <div class="indicator lg" id="detail-avatar"></div>
-          <div>
-            <div class="detail-name" id="detail-name"></div>
-            <div class="detail-role" id="detail-role"></div>
-            <div class="pill-row">
-              <span class="pill" id="detail-dept-pill"></span>
+        <div class="product-card">
+          <div class="product-top">
+            <div>
+              <div class="product-index">01 / WORKFLOW ENGINE</div>
+              <h3>Automation Software</h3>
             </div>
           </div>
+          <p class="product-desc">A visual pipeline builder for triggering, chaining, and monitoring automated tasks across your stack.</p>
+          <ul class="product-feats">
+            <li>Drag-and-drop pipeline designer</li>
+            <li>200+ pre-built connectors</li>
+            <li>Real-time run logs &amp; alerting</li>
+          </ul>
+          <div class="product-price">₹4,999<small>&nbsp;/ month</small></div>
+          <button class="btn btn-sm">Get started</button>
         </div>
 
-        <div class="spec-sheet" id="detail-spec-sheet"></div>
+        <div class="product-card">
+          <div class="product-top">
+            <div>
+              <div class="product-index">02 / BLUEPRINT LIBRARY</div>
+              <h3>Robotics Blueprints</h3>
+            </div>
+          </div>
+          <p class="product-desc">Production-ready mechanical and control-system designs for common industrial robotics use cases.</p>
+          <ul class="product-feats">
+            <li>120+ CAD-ready blueprint files</li>
+            <li>Bill-of-materials included</li>
+            <li>Licensed for commercial builds</li>
+          </ul>
+          <div class="product-price">₹24,999<small>&nbsp;one-time</small></div>
+          <button class="btn btn-sm">Browse library</button>
+        </div>
 
-        <div class="detail-actions" id="detail-actions"></div>
+        <div class="product-card">
+          <div class="product-top">
+            <div>
+              <div class="product-index">03 / INSIGHT SUITE</div>
+              <h3>Analytics Dashboards</h3>
+            </div>
+          </div>
+          <p class="product-desc">Live dashboards that turn automation telemetry into decisions your ops team can act on same-day.</p>
+          <ul class="product-feats">
+            <li>Custom KPI dashboards</li>
+            <li>Anomaly detection alerts</li>
+            <li>Exportable weekly reports</li>
+          </ul>
+          <div class="product-price">₹7,499<small>&nbsp;/ month</small></div>
+          <button class="btn btn-sm">Get started</button>
+        </div>
+
+        <div class="product-card">
+          <div class="product-top">
+            <div>
+              <div class="product-index">04 / CORE API</div>
+              <h3>API Access</h3>
+            </div>
+          </div>
+          <p class="product-desc">Programmatic access to the full automation engine for teams building on top of Droid infrastructure.</p>
+          <ul class="product-feats">
+            <li>REST &amp; webhook endpoints</li>
+            <li>99.98% uptime SLA</li>
+            <li>Usage-based billing</li>
+          </ul>
+          <div class="product-price">₹0.40<small>&nbsp;/ call</small></div>
+          <button class="btn btn-sm">Read the docs</button>
+        </div>
+
       </div>
-
     </div>
   </section>
-</main>
 
-<footer id="contact">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-block">
-        <h3>Droid, Inc.</h3>
-        <p>Automation software and digital products.</p>
+  <!-- TEAM / DIRECTORY -->
+  <section id="team">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Internal directory</div>
+        <h2>Team roster</h2>
+        <p>Search the roster or add a new record. Select a name to view and edit full details.</p>
       </div>
-      <div class="footer-block">
-        <h3>Contact</h3>
-        <a href="mailto:hello@droid-example.com">hello@droid-example.com</a>
-        <a href="tel:+14155550100">+1 (415) 555-0100</a>
+
+      <div class="team-toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" placeholder="Search by name…">
+        </div>
+        <button class="btn btn-primary" id="open-add-modal">+ Add employee</button>
       </div>
-      <div class="footer-block">
-        <h3>Location</h3>
-        <p>San Francisco, CA</p>
+
+      <div class="roster" id="roster-list"></div>
+    </div>
+  </section>
+</div>
+
+<!-- EMPLOYEE DETAIL VIEW -->
+<div id="view-employee">
+  <div class="wrap" style="padding-top:40px;">
+    <div class="detail-header">
+      <a href="#/" class="back-link">&larr; Back to roster</a>
+      <div class="detail-actions">
+        <button class="btn btn-sm" id="toggle-edit-btn">Edit</button>
+        <button class="btn btn-sm btn-danger" id="open-delete-modal">Delete</button>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© 2026 DROID, INC.</span>
-      <span>DIRECTORY: LOCAL SESSION ONLY</span>
-    </div>
+    <div class="detail-card" id="detail-card"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%;">
+    <span>© 2026 Droid, Inc.</span>
+    <span class="mono">INTERNAL USE ONLY</span>
   </div>
 </footer>
 
-<!-- Add Employee modal -->
+<!-- ADD EMPLOYEE MODAL -->
 <div class="modal-overlay" id="add-modal-overlay">
   <div class="modal">
-    <h3>Add New Employee</h3>
+    <h3>Add employee</h3>
+    <p class="modal-sub">New records are stored for this session only.</p>
     <div class="form-grid">
-      <div class="field">
-        <label for="f-name">Full Name</label>
-        <input id="f-name" type="text" placeholder="e.g. Jane Doe">
+      <div class="form-field">
+        <label for="add-name">Full name</label>
+        <input type="text" id="add-name" placeholder="e.g. Ananya Rao">
       </div>
-      <div class="field">
-        <label for="f-role">Role</label>
-        <input id="f-role" type="text" placeholder="e.g. Software Engineer">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="add-role">Role</label>
+          <input type="text" id="add-role" placeholder="e.g. Automation Engineer">
+        </div>
+        <div class="form-field">
+          <label for="add-department">Department</label>
+          <select id="add-department">
+            <option>Engineering</option>
+            <option>Product</option>
+            <option>Design</option>
+            <option>Sales</option>
+            <option>Marketing</option>
+            <option>Operations</option>
+            <option>Customer Success</option>
+            <option>Finance</option>
+            <option>People &amp; HR</option>
+          </select>
+        </div>
       </div>
-      <div class="field">
-        <label for="f-dept">Department</label>
-        <input id="f-dept" type="text" placeholder="e.g. Engineering">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="add-salary">Annual salary (INR)</label>
+          <input type="number" id="add-salary" placeholder="e.g. 1500000" min="0">
+        </div>
+        <div class="form-field">
+          <label for="add-experience">Prior experience (yrs)</label>
+          <input type="number" id="add-experience" placeholder="e.g. 4" min="0" step="0.5">
+        </div>
       </div>
-      <div class="field">
-        <label for="f-joined">Date Joined</label>
-        <input id="f-joined" type="date">
+      <div class="form-field">
+        <label for="add-joindate">Join date</label>
+        <input type="date" id="add-joindate">
       </div>
-      <div class="field">
-        <label for="f-salary">Annual Salary (₹)</label>
-        <input id="f-salary" type="number" min="0" step="1000" placeholder="e.g. 1800000">
-      </div>
-      <div class="field">
-        <label for="f-exp">Prior Experience (years)</label>
-        <input id="f-exp" type="number" min="0" step="0.5" placeholder="e.g. 4">
-      </div>
+      <div class="form-error" id="add-form-error">Please fill in every field before saving.</div>
     </div>
-    <div class="form-msg" id="add-form-msg"></div>
     <div class="modal-actions">
-      <button class="btn btn-secondary" id="cancel-add-btn">Cancel</button>
-      <button class="btn" id="add-btn">Add Employee</button>
+      <button class="btn" id="cancel-add-btn">Cancel</button>
+      <button class="btn btn-primary" id="save-add-btn">Save employee</button>
     </div>
   </div>
 </div>
 
-<!-- Delete confirm modal -->
+<!-- DELETE CONFIRM MODAL -->
 <div class="modal-overlay" id="delete-modal-overlay">
-  <div class="modal small">
-    <h3>Remove employee?</h3>
-    <p id="delete-modal-text">This will permanently remove this record from the directory.</p>
+  <div class="modal confirm-modal">
+    <h3>Remove employee record?</h3>
+    <p>You're about to permanently remove <strong id="delete-target-name">this employee</strong> from the roster for this session. This can't be undone.</p>
     <div class="modal-actions">
-      <button class="btn btn-secondary" id="cancel-delete-btn">Cancel</button>
-      <button class="btn btn-danger" id="confirm-delete-btn">Delete Employee</button>
+      <button class="btn" id="cancel-delete-btn">Cancel</button>
+      <button class="btn btn-danger" id="confirm-delete-btn">Delete record</button>
     </div>
   </div>
 </div>
 
 <script>
-  var employees = [
-    { id: 1, name: "Alice Jenkins",    role: "Software Engineer",   department: "Engineering", salary: 1850000, experience: 4,  dateJoined: "2022-03-12" },
-    { id: 2, name: "Bob Smith",        role: "Marketing Director",  department: "Marketing",   salary: 2600000, experience: 9,  dateJoined: "2019-07-01" },
-    { id: 3, name: "Charlie Davis",    role: "Software Engineer",   department: "Engineering", salary: 1450000, experience: 2,  dateJoined: "2023-11-20" },
-    { id: 4, name: "Priya Nair",       role: "Head of Product",     department: "Product",     salary: 3200000, experience: 11, dateJoined: "2021-01-15" },
-    { id: 5, name: "Tomás Ruiz",       role: "Firmware Engineer",   department: "Engineering", salary: 2100000, experience: 6,  dateJoined: "2020-05-04" },
-    { id: 6, name: "Sofia Andersson",  role: "Operations Director", department: "Operations",  salary: 2800000, experience: 10, dateJoined: "2018-09-09" }
+(function(){
+
+  // ---------- seed data ----------
+  let employees = [
+    { id:1, name:"Ananya Rao", role:"Senior Automation Engineer", department:"Engineering", salary:1850000, experience:6, joinDate:"2021-03-15" },
+    { id:2, name:"Vikram Shah", role:"Product Manager", department:"Product", salary:2200000, experience:8, joinDate:"2020-07-01" },
+    { id:3, name:"Meera Iyer", role:"Robotics Design Lead", department:"Engineering", salary:2450000, experience:9, joinDate:"2019-11-20" },
+    { id:4, name:"Karthik Subramanian", role:"Sales Director", department:"Sales", salary:1950000, experience:10, joinDate:"2022-01-10" },
+    { id:5, name:"Priya Nair", role:"UX Designer", department:"Design", salary:1400000, experience:4, joinDate:"2023-06-05" },
+    { id:6, name:"Rohan Mehta", role:"Data Analyst", department:"Operations", salary:1100000, experience:3, joinDate:"2024-02-14" }
   ];
-  var nextId = 7;
-  var isEditing = false;
+  let nextId = 7;
+  let editing = false;
 
-  var deptColors = {
-    "engineering": { bg: "#E3F6EE", fg: "#0B7D5C" },
-    "marketing":   { bg: "#FCEFE0", fg: "#B4650F" },
-    "design":      { bg: "#E7ECFE", fg: "#3A4FC9" },
-    "operations":  { bg: "#F1E9FB", fg: "#6D28D9" },
-    "product":     { bg: "#FCE7F0", fg: "#BE185D" },
-    "sales":       { bg: "#FEF3E2", fg: "#B45309" }
-  };
-
-  function colorForDept(dept) {
-    var key = (dept || "").trim().toLowerCase();
-    if (deptColors[key]) return deptColors[key];
-    var hash = 0;
-    for (var i = 0; i < key.length; i++) hash = key.charCodeAt(i) + ((hash << 5) - hash);
-    var palette = Object.values(deptColors);
-    var idx = Math.abs(hash) % palette.length;
-    return palette[idx] || { bg: "#E3F6EE", fg: "#0B7D5C" };
+  // ---------- helpers ----------
+  function formatINR(num){
+    num = Math.round(Number(num) || 0);
+    let str = num.toString();
+    let lastThree = str.slice(-3);
+    let other = str.slice(0, -3);
+    if(other !== ''){ lastThree = ',' + lastThree; }
+    let formatted = other.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
+    return '₹' + formatted;
   }
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function (c) {
-      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
-    });
+  function formatDate(d){
+    const dt = new Date(d + 'T00:00:00');
+    return dt.toLocaleDateString('en-IN', { year:'numeric', month:'short', day:'numeric' });
   }
 
-  function initials(name) {
-    var parts = String(name).trim().split(/\s+/);
-    var first = parts[0] ? parts[0][0] : "";
-    var last = parts.length > 1 ? parts[parts.length - 1][0] : "";
-    return (first + last).toUpperCase();
+  function calcTenure(joinDateStr){
+    const start = new Date(joinDateStr + 'T00:00:00');
+    const now = new Date();
+    let years = now.getFullYear() - start.getFullYear();
+    let months = now.getMonth() - start.getMonth();
+    if(now.getDate() < start.getDate()) months--;
+    if(months < 0){ years--; months += 12; }
+    if(years < 0){ years = 0; months = 0; }
+    const yLabel = years === 1 ? 'yr' : 'yrs';
+    const mLabel = months === 1 ? 'mo' : 'mos';
+    return years + ' ' + yLabel + ', ' + months + ' ' + mLabel;
   }
 
-  function formatINR(amount) {
-    var n = Number(amount) || 0;
-    return "₹" + n.toLocaleString("en-IN");
+  function initials(name){
+    return name.trim().split(/\s+/).map(p => p[0]).slice(0,2).join('').toUpperCase();
   }
 
-  function formatDate(iso) {
-    if (!iso) return "—";
-    var d = new Date(iso + "T00:00:00");
-    if (isNaN(d.getTime())) return "—";
-    return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-  }
+  function empId(id){ return 'EMP-' + String(id).padStart(4,'0'); }
 
-  function tenureFrom(iso) {
-    if (!iso) return "—";
-    var start = new Date(iso + "T00:00:00");
-    if (isNaN(start.getTime())) return "—";
-    var now = new Date();
-    if (start > now) return "Starts " + formatDate(iso);
+  function getEmployee(id){ return employees.find(e => e.id === id); }
 
-    var months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
-    if (now.getDate() < start.getDate()) months--;
-    if (months < 0) months = 0;
+  // ---------- roster rendering ----------
+  function renderRoster(filterText){
+    const list = document.getElementById('roster-list');
+    const term = (filterText || '').trim().toLowerCase();
+    const filtered = term
+      ? employees.filter(e => e.name.toLowerCase().includes(term))
+      : employees.slice();
 
-    var years = Math.floor(months / 12);
-    var remMonths = months % 12;
+    document.getElementById('stat-team-size').textContent = String(employees.length).padStart(2,'0');
 
-    if (months < 1) return "New hire (< 1 month)";
-    var out = [];
-    if (years > 0) out.push(years + (years === 1 ? " yr" : " yrs"));
-    if (remMonths > 0 || years === 0) out.push(remMonths + (remMonths === 1 ? " mo" : " mos"));
-    return out.join(" ");
-  }
-
-  function findEmployee(id) {
-    for (var i = 0; i < employees.length; i++) {
-      if (employees[i].id === id) return employees[i];
-    }
-    return null;
-  }
-
-  /* ---------- Routing ---------- */
-
-  function parseHash() {
-    var h = window.location.hash || "";
-    var m = h.match(/^#\/employee\/(\d+)/);
-    if (m) return { view: "employee", id: parseInt(m[1], 10) };
-    return { view: "directory" };
-  }
-
-  function router() {
-    var route = parseHash();
-    var listView = document.getElementById("list-view");
-    var detailView = document.getElementById("detail-view");
-
-    if (route.view === "employee" && findEmployee(route.id)) {
-      isEditing = false;
-      listView.style.display = "none";
-      detailView.style.display = "block";
-      renderDetail(route.id);
-    } else {
-      listView.style.display = "block";
-      detailView.style.display = "none";
-      renderList(document.getElementById("search-input").value);
-    }
-  }
-
-  window.addEventListener("hashchange", router);
-
-  /* ---------- List view ---------- */
-
-  function renderList(filterText) {
-    var listEl = document.getElementById("employee-list");
-    var countEl = document.getElementById("result-count");
-    var term = (filterText || "").trim().toLowerCase();
-
-    var filtered = employees.filter(function (e) {
-      if (!term) return true;
-      return (
-        e.name.toLowerCase().indexOf(term) !== -1 ||
-        e.role.toLowerCase().indexOf(term) !== -1 ||
-        e.department.toLowerCase().indexOf(term) !== -1
-      );
-    });
-
-    countEl.textContent = filtered.length + " / " + employees.length;
-
-    if (filtered.length === 0) {
-      listEl.innerHTML = '<div class="empty-state">No employees match that search.</div>';
+    if(filtered.length === 0){
+      list.innerHTML = '<div class="empty-state">No employees match "' + escapeHtml(filterText) + '".</div>';
       return;
     }
 
-    listEl.innerHTML = filtered.map(function (e) {
-      var c = colorForDept(e.department);
-      return (
-        '<button type="button" class="employee-row" data-id="' + e.id + '">' +
-          '<span class="indicator" style="background:' + c.fg + '">' + escapeHtml(initials(e.name)) + '</span>' +
-          '<span class="row-name">' + escapeHtml(e.name) + '</span>' +
-          '<svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>' +
-        '</button>'
-      );
-    }).join("");
+    list.innerHTML = filtered.map(e => `
+      <div class="roster-row" data-id="${e.id}" tabindex="0" role="link" aria-label="View ${escapeHtml(e.name)}">
+        <div class="roster-left">
+          <div class="avatar">${initials(e.name)}</div>
+          <div>
+            <div class="roster-name">${escapeHtml(e.name)}</div>
+            <div class="roster-meta">${escapeHtml(e.role)} &middot; ${escapeHtml(e.department)}</div>
+          </div>
+        </div>
+        <div class="roster-id mono">${empId(e.id)}</div>
+      </div>
+    `).join('');
 
-    Array.prototype.forEach.call(listEl.querySelectorAll(".employee-row"), function (row) {
-      row.addEventListener("click", function () {
-        window.location.hash = "#/employee/" + row.getAttribute("data-id");
+    list.querySelectorAll('.roster-row').forEach(row => {
+      row.addEventListener('click', () => {
+        window.location.hash = '#/employee/' + row.dataset.id;
+      });
+      row.addEventListener('keydown', (ev) => {
+        if(ev.key === 'Enter') window.location.hash = '#/employee/' + row.dataset.id;
       });
     });
   }
 
-  document.getElementById("search-input").addEventListener("input", function (e) {
-    renderList(e.target.value);
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str == null ? '' : str;
+    return div.innerHTML;
+  }
+
+  // ---------- detail rendering ----------
+  const departments = ["Engineering","Product","Design","Sales","Marketing","Operations","Customer Success","Finance","People & HR"];
+
+  function renderDetail(id, editMode){
+    const e = getEmployee(id);
+    const card = document.getElementById('detail-card');
+    if(!e){
+      card.innerHTML = '<div class="empty-state">This employee record no longer exists.</div>';
+      document.getElementById('toggle-edit-btn').style.display = 'none';
+      document.getElementById('open-delete-modal').style.display = 'none';
+      return;
+    }
+    document.getElementById('toggle-edit-btn').style.display = '';
+    document.getElementById('open-delete-modal').style.display = '';
+    document.getElementById('toggle-edit-btn').textContent = editMode ? 'Cancel edit' : 'Edit';
+
+    if(!editMode){
+      card.innerHTML = `
+        <div class="detail-top">
+          <div class="avatar-lg">${initials(e.name)}</div>
+          <div>
+            <h2>${escapeHtml(e.name)}</h2>
+            <div class="roster-id mono">${empId(e.id)}</div>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field"><div class="field-label">Role</div><div class="field-value">${escapeHtml(e.role)}</div></div>
+          <div class="field"><div class="field-label">Department</div><div class="field-value"><span class="badge">${escapeHtml(e.department)}</span></div></div>
+          <div class="field"><div class="field-label">Annual salary</div><div class="field-value mono">${formatINR(e.salary)}</div></div>
+          <div class="field"><div class="field-label">Prior experience</div><div class="field-value">${e.experience} yrs</div></div>
+          <div class="field"><div class="field-label">Join date</div><div class="field-value">${formatDate(e.joinDate)}</div></div>
+          <div class="field"><div class="field-label">Employee ID</div><div class="field-value mono">${empId(e.id)}</div></div>
+        </div>
+        <div class="tenure-strip">
+          <div class="field-label">Company tenure</div>
+          <div class="field-value">${calcTenure(e.joinDate)}</div>
+        </div>
+      `;
+    } else {
+      card.innerHTML = `
+        <div class="detail-top">
+          <div class="avatar-lg">${initials(e.name)}</div>
+          <div>
+            <h2>Editing record</h2>
+            <div class="roster-id mono">${empId(e.id)}</div>
+          </div>
+        </div>
+        <div class="field-grid">
+          <div class="field"><div class="field-label">Name</div><input type="text" id="edit-name" value="${escapeHtml(e.name)}"></div>
+          <div class="field"><div class="field-label">Role</div><input type="text" id="edit-role" value="${escapeHtml(e.role)}"></div>
+          <div class="field">
+            <div class="field-label">Department</div>
+            <select id="edit-department">
+              ${departments.map(d => `<option ${d === e.department ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field"><div class="field-label">Annual salary (INR)</div><input type="number" id="edit-salary" value="${e.salary}" min="0"></div>
+          <div class="field"><div class="field-label">Prior experience (yrs)</div><input type="number" id="edit-experience" value="${e.experience}" min="0" step="0.5"></div>
+          <div class="field"><div class="field-label">Join date</div><input type="date" id="edit-joindate" value="${e.joinDate}"></div>
+        </div>
+        <div class="modal-actions" style="justify-content:flex-start; margin-top:28px;">
+          <button class="btn btn-primary" id="save-edit-btn">Save changes</button>
+          <button class="btn" id="discard-edit-btn">Discard</button>
+        </div>
+      `;
+      document.getElementById('save-edit-btn').addEventListener('click', () => {
+        const name = document.getElementById('edit-name').value.trim();
+        const role = document.getElementById('edit-role').value.trim();
+        const department = document.getElementById('edit-department').value;
+        const salary = document.getElementById('edit-salary').value;
+        const experience = document.getElementById('edit-experience').value;
+        const joinDate = document.getElementById('edit-joindate').value;
+        if(!name || !role || salary === '' || experience === '' || !joinDate){
+          alert('Please fill in every field before saving.');
+          return;
+        }
+        e.name = name; e.role = role; e.department = department;
+        e.salary = Number(salary); e.experience = Number(experience); e.joinDate = joinDate;
+        editing = false;
+        renderDetail(id, false);
+        renderRoster(document.getElementById('search-input').value);
+      });
+      document.getElementById('discard-edit-btn').addEventListener('click', () => {
+        editing = false;
+        renderDetail(id, false);
+      });
+    }
+  }
+
+  // ---------- routing ----------
+  function route(){
+    const hash = window.location.hash;
+    const match = hash.match(/^#\/employee\/(\d+)/);
+    const homeView = document.getElementById('view-home');
+    const empView = document.getElementById('view-employee');
+
+    if(match){
+      const id = Number(match[1]);
+      editing = false;
+      homeView.classList.add('hidden');
+      empView.classList.add('active');
+      renderDetail(id, false);
+      window.scrollTo(0,0);
+    } else {
+      homeView.classList.remove('hidden');
+      empView.classList.remove('active');
+      renderRoster(document.getElementById('search-input') ? document.getElementById('search-input').value : '');
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  // ---------- search ----------
+  document.getElementById('search-input').addEventListener('input', (ev) => {
+    renderRoster(ev.target.value);
   });
 
-  /* ---------- Detail view ---------- */
-
-  function renderDetail(id) {
-    var e = findEmployee(id);
-    if (!e) return;
-    var c = colorForDept(e.department);
-
-    document.getElementById("detail-avatar").style.background = c.fg;
-    document.getElementById("detail-avatar").textContent = initials(e.name);
-    document.getElementById("detail-dept-pill").style.background = c.bg;
-    document.getElementById("detail-dept-pill").style.color = c.fg;
-
-    var specEl = document.getElementById("detail-spec-sheet");
-    var actionsEl = document.getElementById("detail-actions");
-
-    if (!isEditing) {
-      document.getElementById("detail-name").textContent = e.name;
-      document.getElementById("detail-role").textContent = e.role;
-      document.getElementById("detail-dept-pill").textContent = e.department;
-
-      specEl.innerHTML =
-        specRow("Salary", formatINR(e.salary) + " / yr") +
-        specRow("Prior Experience", e.experience + (Number(e.experience) === 1 ? " year" : " years")) +
-        specRow("Date Joined", formatDate(e.dateJoined)) +
-        specRow("Tenure at Droid", tenureFrom(e.dateJoined));
-
-      actionsEl.innerHTML =
-        '<button class="btn btn-secondary" id="edit-btn">Edit Details</button>' +
-        '<button class="btn btn-danger" id="delete-btn">Delete Employee</button>';
-
-      document.getElementById("edit-btn").addEventListener("click", function () {
-        isEditing = true;
-        renderDetail(id);
-      });
-      document.getElementById("delete-btn").addEventListener("click", function () {
-        openDeleteModal(e);
-      });
-    } else {
-      document.getElementById("detail-name").textContent = e.name;
-      document.getElementById("detail-role").textContent = e.role;
-      document.getElementById("detail-dept-pill").textContent = e.department;
-
-      specEl.innerHTML =
-        editRow("e-name", "Full Name", e.name, "text") +
-        editRow("e-role", "Role", e.role, "text") +
-        editRow("e-dept", "Department", e.department, "text") +
-        editRow("e-salary", "Salary (₹/yr)", e.salary, "number") +
-        editRow("e-exp", "Experience (yrs)", e.experience, "number") +
-        editRow("e-joined", "Date Joined", e.dateJoined, "date");
-
-      actionsEl.innerHTML =
-        '<button class="btn btn-secondary" id="cancel-edit-btn">Cancel</button>' +
-        '<button class="btn" id="save-edit-btn">Save Changes</button>';
-
-      document.getElementById("cancel-edit-btn").addEventListener("click", function () {
-        isEditing = false;
-        renderDetail(id);
-      });
-      document.getElementById("save-edit-btn").addEventListener("click", function () {
-        saveEdit(id);
-      });
-    }
-  }
-
-  function specRow(key, val) {
-    return '<div class="spec-row"><span class="spec-key">' + escapeHtml(key) + '</span><span class="spec-val">' + escapeHtml(val) + '</span></div>';
-  }
-
-  function editRow(inputId, key, value, type) {
-    var step = type === "number" ? ' step="0.5" min="0"' : "";
-    return (
-      '<div class="spec-row"><span class="spec-key">' + escapeHtml(key) + '</span>' +
-      '<input class="edit-input" id="' + inputId + '" type="' + type + '" value="' + escapeHtml(value) + '"' + step + '></div>'
-    );
-  }
-
-  function saveEdit(id) {
-    var e = findEmployee(id);
-    if (!e) return;
-
-    var name = document.getElementById("e-name").value.trim();
-    var role = document.getElementById("e-role").value.trim();
-    var department = document.getElementById("e-dept").value.trim();
-    var salary = document.getElementById("e-salary").value;
-    var experience = document.getElementById("e-exp").value;
-    var dateJoined = document.getElementById("e-joined").value;
-
-    if (!name || !role || !department || salary === "" || experience === "" || !dateJoined) {
-      alert("Please fill in every field before saving.");
-      return;
-    }
-    if (Number(salary) < 0 || Number(experience) < 0) {
-      alert("Salary and experience can't be negative.");
-      return;
-    }
-
-    e.name = name;
-    e.role = role;
-    e.department = department;
-    e.salary = Number(salary);
-    e.experience = Number(experience);
-    e.dateJoined = dateJoined;
-
-    isEditing = false;
-    renderDetail(id);
-  }
-
-  /* ---------- Delete modal ---------- */
-
-  var pendingDeleteId = null;
-
-  function openDeleteModal(e) {
-    pendingDeleteId = e.id;
-    document.getElementById("delete-modal-text").textContent =
-      'Remove "' + e.name + '" from the directory? This can\'t be undone.';
-    document.getElementById("delete-modal-overlay").classList.add("open");
-  }
-
-  function closeDeleteModal() {
-    pendingDeleteId = null;
-    document.getElementById("delete-modal-overlay").classList.remove("open");
-  }
-
-  document.getElementById("cancel-delete-btn").addEventListener("click", closeDeleteModal);
-
-  document.getElementById("confirm-delete-btn").addEventListener("click", function () {
-    if (pendingDeleteId === null) return;
-    employees = employees.filter(function (e) { return e.id !== pendingDeleteId; });
-    closeDeleteModal();
-    window.location.hash = "#/directory";
-    router();
-    showListMessage("Employee removed from the directory.", "ok");
+  // ---------- edit toggle ----------
+  document.getElementById('toggle-edit-btn').addEventListener('click', () => {
+    const match = window.location.hash.match(/^#\/employee\/(\d+)/);
+    if(!match) return;
+    editing = !editing;
+    renderDetail(Number(match[1]), editing);
   });
 
-  /* ---------- Add employee modal ---------- */
-
-  function openAddModal() {
-    document.getElementById("f-name").value = "";
-    document.getElementById("f-role").value = "";
-    document.getElementById("f-dept").value = "";
-    document.getElementById("f-joined").value = "";
-    document.getElementById("f-salary").value = "";
-    document.getElementById("f-exp").value = "";
-    document.getElementById("add-form-msg").textContent = "";
-    document.getElementById("add-form-msg").className = "form-msg";
-    document.getElementById("add-modal-overlay").classList.add("open");
-    document.getElementById("f-name").focus();
+  // ---------- add employee modal ----------
+  const addOverlay = document.getElementById('add-modal-overlay');
+  function openAddModal(){
+    ['add-name','add-role','add-salary','add-experience','add-joindate'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('add-department').selectedIndex = 0;
+    document.getElementById('add-form-error').classList.remove('active');
+    addOverlay.classList.add('active');
+    document.getElementById('add-name').focus();
   }
+  function closeAddModal(){ addOverlay.classList.remove('active'); }
 
-  function closeAddModal() {
-    document.getElementById("add-modal-overlay").classList.remove("open");
-  }
+  document.getElementById('open-add-modal').addEventListener('click', openAddModal);
+  document.getElementById('cancel-add-btn').addEventListener('click', closeAddModal);
+  addOverlay.addEventListener('click', (ev) => { if(ev.target === addOverlay) closeAddModal(); });
 
-  document.getElementById("open-add-btn").addEventListener("click", openAddModal);
-  document.getElementById("cancel-add-btn").addEventListener("click", closeAddModal);
+  document.getElementById('save-add-btn').addEventListener('click', () => {
+    const name = document.getElementById('add-name').value.trim();
+    const role = document.getElementById('add-role').value.trim();
+    const department = document.getElementById('add-department').value;
+    const salary = document.getElementById('add-salary').value;
+    const experience = document.getElementById('add-experience').value;
+    const joinDate = document.getElementById('add-joindate').value;
 
-  document.getElementById("add-btn").addEventListener("click", function () {
-    var nameEl = document.getElementById("f-name");
-    var roleEl = document.getElementById("f-role");
-    var deptEl = document.getElementById("f-dept");
-    var joinedEl = document.getElementById("f-joined");
-    var salaryEl = document.getElementById("f-salary");
-    var expEl = document.getElementById("f-exp");
-    var msgEl = document.getElementById("add-form-msg");
-
-    var name = nameEl.value.trim();
-    var role = roleEl.value.trim();
-    var department = deptEl.value.trim();
-    var dateJoined = joinedEl.value;
-    var salary = salaryEl.value;
-    var experience = expEl.value;
-
-    if (!name || !role || !department || !dateJoined || salary === "" || experience === "") {
-      msgEl.textContent = "Please fill in every field.";
-      msgEl.className = "form-msg error";
+    if(!name || !role || salary === '' || experience === '' || !joinDate){
+      document.getElementById('add-form-error').classList.add('active');
       return;
     }
-    if (Number(salary) < 0 || Number(experience) < 0) {
-      msgEl.textContent = "Salary and experience can't be negative.";
-      msgEl.className = "form-msg error";
-      return;
-    }
+    document.getElementById('add-form-error').classList.remove('active');
 
-    employees.unshift({
+    employees.push({
       id: nextId++,
-      name: name,
-      role: role,
-      department: department,
+      name, role, department,
       salary: Number(salary),
       experience: Number(experience),
-      dateJoined: dateJoined
+      joinDate
     });
-
     closeAddModal();
-    document.getElementById("search-input").value = "";
-    renderList("");
-    showListMessage("Added " + name + " to the directory.", "ok");
+    renderRoster(document.getElementById('search-input').value);
   });
 
-  function showListMessage(text, kind) {
-    var el = document.getElementById("list-msg");
-    el.textContent = text;
-    el.className = "list-msg " + kind;
-    window.setTimeout(function () {
-      if (el.textContent === text) {
-        el.textContent = "";
-        el.className = "list-msg";
-      }
-    }, 4000);
-  }
+  // ---------- delete modal ----------
+  const deleteOverlay = document.getElementById('delete-modal-overlay');
+  let pendingDeleteId = null;
 
-  /* ---------- Init ---------- */
+  document.getElementById('open-delete-modal').addEventListener('click', () => {
+    const match = window.location.hash.match(/^#\/employee\/(\d+)/);
+    if(!match) return;
+    pendingDeleteId = Number(match[1]);
+    const e = getEmployee(pendingDeleteId);
+    document.getElementById('delete-target-name').textContent = e ? e.name : 'this employee';
+    deleteOverlay.classList.add('active');
+  });
+  document.getElementById('cancel-delete-btn').addEventListener('click', () => {
+    deleteOverlay.classList.remove('active');
+    pendingDeleteId = null;
+  });
+  deleteOverlay.addEventListener('click', (ev) => { if(ev.target === deleteOverlay){ deleteOverlay.classList.remove('active'); pendingDeleteId = null; } });
 
-  router();
+  document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+    if(pendingDeleteId != null){
+      employees = employees.filter(e => e.id !== pendingDeleteId);
+    }
+    deleteOverlay.classList.remove('active');
+    pendingDeleteId = null;
+    window.location.hash = '#/';
+    renderRoster('');
+  });
+
+  // ---------- escape key closes modals ----------
+  document.addEventListener('keydown', (ev) => {
+    if(ev.key === 'Escape'){
+      addOverlay.classList.remove('active');
+      deleteOverlay.classList.remove('active');
+    }
+  });
+
+  // ---------- init ----------
+  route();
+})();
 </script>
-
 </body>
 </html>
